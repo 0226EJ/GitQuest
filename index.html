@@ -1,0 +1,89 @@
+<!DOCTYPE html>
+<html lang="zh-Hant-TW">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<meta name="theme-color" content="#10121b">
+<title>GitQuest｜Git 互動練習場</title>
+<meta name="description" content="在模擬終端機用繁體中文練習 Git 的八個關卡。觀察檔案、暫存區、分支與 GitHub 同步。">
+<link rel="icon" href="./mark.svg">
+<link rel="stylesheet" href="./style.css">
+<link rel="preload" href="./lunar.png" as="image">
+<script type="module" src="./app.mjs"></script>
+</head>
+<body>
+<header class="top">
+  <button id="menu" class="tool" aria-label="打開課程選單" data-icon="menu"></button>
+  <div class="brand"><img src="mark.svg" width="38" height="34" alt=""><span>Git<span>Quest</span></span></div>
+  <nav aria-label="練習模式">
+    <button id="guided" data-icon="game">闖關模式</button>
+    <button id="free" data-icon="terminal">自由練習</button>
+  </nav>
+  <div class="headTools">
+    <button id="manual" data-icon="book" aria-label="指令手冊"><span>指令手冊</span></button>
+    <i></i>
+    <button id="audio" class="tool" aria-label="開啟音效"></button>
+    <button id="guide" class="tool" data-icon="help" aria-label="操作指南" title="操作指南"></button>
+  </div>
+</header>
+<div id="cover"></div>
+<div class="body">
+  <aside>
+    <div class="progress">
+      <div class="pLine"><strong data-icon="trophy">學習進度</strong><span><b id="count">0</b> / 8</span></div>
+      <div class="track" role="progressbar" aria-label="學習進度" aria-valuemin="0" aria-valuemax="8"><div id="fill"></div></div>
+    </div>
+    <div id="lessonList"></div>
+    <button class="safety" id="safety"><span data-icon="shield"></span><span><b>安全模擬環境</b><small>不影響真實儲存庫</small></span></button>
+  </aside>
+  <main>
+    <section id="mission" aria-label="關卡任務"></section>
+    <div id="panels">
+      <section class="panel" id="terminal" aria-label="模擬終端機">
+        <div class="panelHead">
+          <h2 data-icon="terminal">模擬終端機</h2>
+          <div class="tools">
+            <button class="tool" id="clear" aria-label="清除終端機" title="清除終端機" data-icon="trash"></button>
+            <button class="tool" id="zoom" aria-label="放大終端機" title="放大終端機" data-icon="expand"></button>
+          </div>
+        </div>
+        <div id="screen">
+          <div id="intro">
+            <div class="introName"><span id="miniAlien"></span>歡迎來到 GitQuest！</div>
+            <div>輸入 <button class="helpword" data-paste="help">help</button> 查看可用指令，或直接開始練習。</div>
+          </div>
+          <div id="output" role="log" aria-live="polite" aria-relevant="additions"></div>
+          <div id="prompt"></div>
+          <form id="line" autocomplete="off">
+            <label for="command">$</label>
+            <div class="field">
+              <input type="text" id="command" aria-label="Git 指令" aria-describedby="shortcuts" autocapitalize="off" autocorrect="off" spellcheck="false" maxlength="280" autocomplete="off" enterkeyhint="send">
+              <span id="placeholder" aria-hidden="true"><i></i>輸入 Git 指令…</span>
+            </div>
+          </form>
+        </div>
+        <div id="shortcuts">
+          <button id="recall" title="上一筆指令"><kbd>↑</kbd><kbd>↓</kbd> 歷史指令</button>
+          <button id="tab"><kbd>Tab</kbd> 自動補全</button>
+          <button class="execute" form="line" type="submit"><kbd>Enter</kbd> 執行</button>
+        </div>
+      </section>
+      <section class="panel" id="visual" aria-label="儲存庫視覺化">
+        <div class="viewTabs" aria-label="儲存庫視圖">
+          <button data-view="files" data-icon="folders">檔案狀態</button>
+          <button data-view="graph" data-icon="branch">分支圖</button>
+          <button data-view="remote" data-icon="cloud">遠端同步</button>
+        </div>
+        <div id="repository"></div>
+      </section>
+    </div>
+  </main>
+</div>
+<dialog id="overlay" aria-labelledby="modalTitle">
+  <div class="modalHead"><h2 id="modalTitle"></h2><button class="tool" id="close" data-icon="x" aria-label="關閉"></button></div>
+  <div id="modalBody"></div>
+</dialog>
+<div id="toast" role="status"></div>
+<noscript>請開啟瀏覽器 JavaScript 功能，開始練習 Git。</noscript>
+</body>
+</html>
